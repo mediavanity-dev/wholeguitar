@@ -6,7 +6,7 @@ Learn the guitar neck by playing it: the app asks, you play, the microphone chec
 
 | What | Where |
 |---|---|
-| Code (local) | `C:\Users\media\Desktop\dans stuff\Development\wholeguitar` |
+| Code (local) | `C:\Users\media\Desktop\dans stuff\Development\WEB_ClaudeGuitarTeacher` |
 | Code (GitHub) | https://github.com/mediavanity-dev/wholeguitar (public, account `mediavanity-dev`) |
 | Hosting | GitHub Pages, from `main` / root. Tracked on the [dashboard](https://mediavanity-dev.github.io/dashboard/). |
 
