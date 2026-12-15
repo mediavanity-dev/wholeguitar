@@ -122,7 +122,7 @@ ol.path p{font-size:15px;color:var(--dim);margin-top:4px}
     <div class="tcents" id="tcents"></div>
     <div class="track"><div class="needle" id="needle"></div></div>
     <p class="dim small" id="tnote" style="margin-top:24px"></p>
-    <p class="dim small" style="margin-top:28px;max-width:300px">The line at the right edge is what the microphone hears. Below its mark, sound is ignored. Above it, the app is listening, and the line turns red when it recognises a note.</p>
+    <p class="dim small" style="margin-top:28px;max-width:300px">The line at the right edge is what the microphone hears. Below its mark, sound is ignored. Above it, the app is listening, and the line turns red when it recognizes a note.</p>
   </div>
 </main>
 
@@ -282,7 +282,7 @@ function stage(id, name, line, defs){
   const at = f => f === 0 ? 'open' : `fret ${f}`;
   const nameAt = (s, f) => PC_NAME[(OPEN[s] + f) % 12];
   const allDots = (pc, s) => positionsPc(pc).map(p => ({...p, label: PC_NAME[pc], kind: p.s === s ? 'hit' : 'dim'}));
-  // source: where this note is worked out from; it is marked in the accent colour when the answer is shown.
+  // source: where this note is worked out from; it is marked in the accent color when the answer is shown.
   const noteCard = (s, pc, explain, source) => ({id:`n:${pc}:${s}`, make(){
     const f = fretOn(s, pc), from = source && source(f);
     const dots = allDots(pc, s).map(d => from && d.s === from.s && d.f === from.f ? {...d, kind:'root'} : d);
@@ -693,7 +693,7 @@ function hear(){
 }
 // Every listening frame also draws the meter.
 function listen(){ const r = hear(); meter(r); return r; }
-// Meter: level on a dB scale (-70 to -10 dBFS), the gate as a mark, colour for what the app makes of it.
+// Meter: level on a dB scale (-70 to -10 dBFS), the gate as a mark, color for what the app makes of it.
 const toPos = v => Math.max(0, Math.min(1, (20 * Math.log10(Math.max(v || 0, 1e-7)) + 70) / 60));
 let meterShown = 0;
 function meter(r){
@@ -712,7 +712,7 @@ const midiName = m => PC_NAME[m % 12] + (Math.floor(m / 12) - 1);
    Fretboard (vertical, low E on the left; mirrored when left-handed)
    ============================================================ */
 const NS = 'http://www.w3.org/2000/svg';
-// strings: the strings the question is about, drawn in the accent colour and numbered in accent below the neck.
+// strings: the strings the question is about, drawn in the accent color and numbered in accent below the neck.
 function board(dots = [], strings = []){
   const top = 26, fh = 25, sx = 34, sw = 27, frets = MAXF;
   const w = sx * 2 + sw * 5, h = top + frets * fh + 24;
@@ -797,7 +797,7 @@ function renderPath(){
        + (open ? `<div class="bar"><b style="width:${100 * s.learned / s.total}%"></b><u style="width:${100 * s.known / s.total}%"></u></div>` : '')
        + '</li>';
   });
-  h += '</ol><p class="dim small" style="margin-bottom:16px">The number is how many you know. The line shows how far you are: grey is learned (answered quickly twice), solid is known (answered quickly over several days). Each stage opens when 90% of the one before is learned.</p>';
+  h += '</ol><p class="dim small" style="margin-bottom:16px">The number is how many you know. The line shows how far you are: gray is learned (answered quickly twice), solid is known (answered quickly over several days). Each stage opens when 90% of the one before is learned.</p>';
   h += `<div class="foot"><label class="tuning">Tuning <select id="tuning">${Object.entries(TUNINGS).map(([k, t]) => `<option value="${k}"${k === S.tuning ? ' selected' : ''}>${t.name}</option>`).join('')}</select></label><button id="lefty">Left-handed: ${S.lefty ? 'on' : 'off'}</button><button id="erase">Erase progress</button></div>`;
   el.innerHTML = h;
   $('#tuning').onchange = e => {
@@ -822,7 +822,7 @@ function renderHome(){
   const b = buildQueue();
   let line;
   if (b.q.length) line = [b.due && `${b.due} due`, (b.q.length > Math.min(b.due, SESSION_MAX)) && `${b.fresh} new`].filter(Boolean).join(' · ');
-  else line = 'Nothing due. Practise ahead, or come back tomorrow.';
+  else line = 'Nothing due. Practice ahead, or come back tomorrow.';
   P.innerHTML = `<div class="center"><button class="big" id="begin">Begin</button><p class="dim small">${line}</p>${S.tuning !== 'standard' ? `<p class="dim small">${TUNING.name}: ${TUNING.names}${TUNING.sounds ? `, sounding ${TUNING.sounds}` : ''}</p>` : ''}</div>`;
   $('#begin').onclick = async () => {
     try { await audio(); } catch(e){ return micError(e); }
